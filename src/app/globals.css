@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f0a1a;
+  --foreground: #faf5ff;
+  --accent-pink: #ff6bcb;
+  --accent-cyan: #4deeea;
+  --accent-yellow: #ffe66d;
+  --accent-purple: #9d4edd;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent-pink: var(--accent-pink);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-purple: var(--accent-purple);
+  --color-surface: var(--surface);
+  --color-surface-border: var(--surface-border);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fade-slide-up 0.6s ease-out both;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--accent-cyan),
+    var(--accent-pink),
+    var(--accent-yellow)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.quiz-grid-bg {
+  background-color: var(--background);
+  position: relative;
+  isolation: isolate;
+}
+
+.quiz-grid-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 18% 12%, rgba(157, 78, 221, 0.28), transparent 72%),
+    radial-gradient(ellipse 85% 50% at 82% 8%, rgba(255, 107, 203, 0.22), transparent 70%),
+    radial-gradient(ellipse 95% 60% at 55% 95%, rgba(77, 238, 234, 0.18), transparent 75%);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+@keyframes quiz-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes quiz-progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.quiz-spinner {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--accent-cyan);
+  animation: quiz-spin 0.9s linear infinite;
+}
+
+.quiz-spinner-on-light {
+  border-color: rgba(26, 16, 40, 0.12);
+  border-top-color: var(--accent-purple);
+}
+
+.quiz-progress-indeterminate {
+  width: 40%;
+  animation: quiz-progress-slide 1.4s ease-in-out infinite;
+}
